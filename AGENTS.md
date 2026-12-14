@@ -88,3 +88,7 @@ export OPENAI_API_KEY=sk-...
 - The workspace uses the 2021 edition and resolver = "2".
 - `kairo-tests` holds integration tests; do not put slow/network tests in unit-test crates.
 - `xtask` helpers may assume `cargo` and `just` conventions; read `xtask/src/main.rs` before adding tasks.
+
+## CI policy
+
+Never use GitHub Actions in this project. Do not create or commit `.github/workflows/` files, ever. If automation is needed, run it locally.
