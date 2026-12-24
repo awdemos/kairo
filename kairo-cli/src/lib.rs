@@ -184,7 +184,7 @@ fn get_api_key(model: &ModelId) -> Result<String, KairoError> {
         ModelId::Gpt4o | ModelId::Gpt4oMini | ModelId::Gpt4 | ModelId::Gpt4Turbo | ModelId::Gpt3_5Turbo | ModelId::O1 | ModelId::O3Mini => {
             vec!["OPENAI_API_KEY"]
         }
-        ModelId::Claude3_5Sonnet | ModelId::Claude3Opus | ModelId::Claude3Haiku | ModelId::Claude3_5Haiku => {
+        ModelId::Assistant3_5Sonnet | ModelId::Assistant3Opus | ModelId::Assistant3Haiku | ModelId::Assistant3_5Haiku => {
             vec!["ANTHROPIC_API_KEY"]
         }
         ModelId::Gemini2_0Flash | ModelId::Gemini1_5Pro | ModelId::Gemini1_5Flash => {

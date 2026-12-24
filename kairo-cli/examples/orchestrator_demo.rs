@@ -86,7 +86,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 description: "Analyze benchmark results".into(),
                 input: serde_json::json!({}),
                 expected_output: None,
-                assigned_model: Some(ModelId::Claude3_5Sonnet),
+                assigned_model: Some(ModelId::Assistant3_5Sonnet),
             },
             Task {
                 id: task3_id,

@@ -35,7 +35,7 @@ mod tests {
     fn test_model_id_variants() {
         let models = [
             ModelId::Gpt4o,
-            ModelId::Claude3_5Sonnet,
+            ModelId::AssistantModel3_5Sonnet,
             ModelId::Gemini2_0Flash,
             ModelId::Custom("test-model".into()),
         ];

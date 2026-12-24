@@ -50,19 +50,19 @@ impl ProviderAdapter for AnthropicAdapter {
     fn matches(&self, model: &ModelId) -> bool {
         let known = matches!(
             model,
-            ModelId::Claude3_5Sonnet
-                | ModelId::Claude3Opus
-                | ModelId::Claude3Haiku
-                | ModelId::Claude3_5Haiku
-                | ModelId::Claude4
-                | ModelId::Claude4Opus
+            ModelId::Assistant3_5Sonnet
+                | ModelId::Assistant3Opus
+                | ModelId::Assistant3Haiku
+                | ModelId::Assistant3_5Haiku
+                | ModelId::Assistant4
+                | ModelId::Assistant4Opus
         );
         if known {
             return true;
         }
         if let ModelId::Custom(name) = model {
             if let Some(ModelId::Custom(_)) = ModelId::resolve(name) {
-                return name.starts_with("claude-");
+                return name.starts_with("assistant-");
             }
         }
         false
