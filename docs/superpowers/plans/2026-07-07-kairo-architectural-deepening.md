@@ -278,14 +278,14 @@ mod tests {
     #[test]
     fn resolves_known_model_strings() {
         assert_eq!(ModelId::resolve("gpt-4o"), Some(ModelId::Gpt4o));
-        assert_eq!(ModelId::resolve("claude-3-5-sonnet"), Some(ModelId::Claude3_5Sonnet));
+        assert_eq!(ModelId::resolve("assistant-3-5-sonnet"), Some(ModelId::Assistant3_5Sonnet));
         assert_eq!(ModelId::resolve("gemini-2.0-flash"), Some(ModelId::Gemini2_0Flash));
     }
 
     #[test]
     fn custom_models_are_resolved_by_provider_prefix() {
         assert_eq!(ModelId::resolve("gpt-fake"), Some(ModelId::Custom("gpt-fake".into())));
-        assert_eq!(ModelId::resolve("claude-fake"), Some(ModelId::Custom("claude-fake".into())));
+        assert_eq!(ModelId::resolve("assistant-fake"), Some(ModelId::Custom("assistant-fake".into())));
         assert_eq!(ModelId::resolve("gemini-fake"), Some(ModelId::Custom("gemini-fake".into())));
     }
 
@@ -322,12 +322,12 @@ impl ModelId {
             "o3-mini" => Some(ModelId::O3Mini),
             "o4" => Some(ModelId::O4),
             "o4-mini" => Some(ModelId::O4Mini),
-            "claude-3-5-sonnet" => Some(ModelId::Claude3_5Sonnet),
-            "claude-3-opus" => Some(ModelId::Claude3Opus),
-            "claude-3-haiku" => Some(ModelId::Claude3Haiku),
-            "claude-3-5-haiku" => Some(ModelId::Claude3_5Haiku),
-            "claude-4" => Some(ModelId::Claude4),
-            "claude-4-opus" => Some(ModelId::Claude4Opus),
+            "assistant-3-5-sonnet" => Some(ModelId::Assistant3_5Sonnet),
+            "assistant-3-opus" => Some(ModelId::Assistant3Opus),
+            "assistant-3-haiku" => Some(ModelId::Assistant3Haiku),
+            "assistant-3-5-haiku" => Some(ModelId::Assistant3_5Haiku),
+            "assistant-4" => Some(ModelId::Assistant4),
+            "assistant-4-opus" => Some(ModelId::Assistant4Opus),
             "gemini-2.0-flash" => Some(ModelId::Gemini2_0Flash),
             "gemini-2.0-pro" => Some(ModelId::Gemini2_0Pro),
             "gemini-2.5-flash" => Some(ModelId::Gemini2_5Flash),
@@ -337,7 +337,7 @@ impl ModelId {
             _ => {
                 if name.starts_with("gpt-") || name.starts_with("o1") || name.starts_with("o3") || name.starts_with("o4") {
                     Some(ModelId::Custom(name.to_string()))
-                } else if name.starts_with("claude-") {
+                } else if name.starts_with("assistant-") {
                     Some(ModelId::Custom(name.to_string()))
                 } else if name.starts_with("gemini-") {
                     Some(ModelId::Custom(name.to_string()))
