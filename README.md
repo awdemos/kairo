@@ -1,12 +1,5 @@
 # Kairo
 
-<!-- product-intro-video -->
-<a href="https://github.com/awdemos/kairo/releases/download/intro-video/awdemos-kairo-intro.mp4?v=3"><img src="https://github.com/awdemos/kairo/releases/download/intro-video/awdemos-kairo-preview.gif?v=3" alt="Kairo intro video preview (click for full video with sound)" width="100%"></a>
-
-<p align="center"><a href="https://github.com/awdemos/kairo/releases/download/intro-video/awdemos-kairo-intro.mp4?v=3">Watch or download the intro video with sound (MP4)</a> | <a href="https://github.com/awdemos/kairo/releases/download/intro-video/awdemos-kairo-poster.jpg?v=3">Poster image</a></p>
-<!-- /product-intro-video -->
-
-
 Kairo is a Rust workspace for running language model (LLM) agents: shared types, provider clients, model routing, ReAct-style agents, a workflow engine, an HTTP API, and a command-line binary.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE-MIT)
