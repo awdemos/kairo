@@ -1,5 +1,7 @@
 # Kairo
 
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/awdemos)
+
 Kairo is a Rust workspace for running language model (LLM) agents: shared types, provider clients, model routing, ReAct-style agents, a workflow engine, an HTTP API, and a command-line binary.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE-MIT)
