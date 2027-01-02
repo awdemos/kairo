@@ -8,7 +8,7 @@ use kairo_core::{
     TokenUsage,
 };
 
-/// Anthropic Claude provider implementation.
+/// Assistant provider implementation.
 pub struct AnthropicProvider {
     pub(crate) client: reqwest::Client,
     pub(crate) api_key: String,
@@ -199,11 +199,11 @@ mod tests {
             .mock("POST", "/v1/messages")
             .with_status(200)
             .with_header("content-type", "application/json")
-            .with_body(r#"{"content":[{"type":"text","text":"hello"}],"usage":{"input_tokens":5,"output_tokens":2},"stop_reason":"end_turn","model":"claude-3-5-sonnet-20240620"}"#)
+            .with_body(r#"{"content":[{"type":"text","text":"hello"}],"usage":{"input_tokens":5,"output_tokens":2},"stop_reason":"end_turn","model":"assistant-3-5-sonnet-20240620"}"#)
             .create_async()
             .await;
 
-        let provider = AnthropicProvider::new("test-key", "claude-3-5-sonnet-20240620").with_base_url(format!("{}/v1", server.url()));
+        let provider = AnthropicProvider::new("test-key", "assistant-3-5-sonnet-20240620").with_base_url(format!("{}/v1", server.url()));
         let response = provider
             .complete(vec![Message { role: Role::User, content: "hi".into(), name: None, timestamp: Utc::now() }], CompletionOptions::default())
             .await

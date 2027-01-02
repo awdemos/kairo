@@ -123,7 +123,7 @@ impl Default for ModelCouncil {
 pub fn default_council(api_key: &str) -> ModelCouncil {
     ModelCouncil::new()
         .with_api_key(ModelId::Gpt4o, api_key)
-        .with_api_key(ModelId::Claude3_5Sonnet, api_key)
+        .with_api_key(ModelId::Assistant3_5Sonnet, api_key)
         .with_api_key(ModelId::Gemini2_0Flash, api_key)
 }
 
@@ -135,7 +135,7 @@ pub async fn bootstrap_council(council: &ModelCouncil) {
         cost_per_1k: 0.005,
     }).await;
     council.register_model(CapabilityScore {
-        model: ModelId::Claude3_5Sonnet,
+        model: ModelId::Assistant3_5Sonnet,
         score: 0.93,
         latency_ms: 1200,
         cost_per_1k: 0.003,
@@ -171,7 +171,7 @@ mod tests {
     async fn test_model_council_route() {
         let council = ModelCouncil::new()
             .with_api_key(ModelId::Gpt4o, "test-key")
-            .with_api_key(ModelId::Claude3_5Sonnet, "test-key");
+            .with_api_key(ModelId::Assistant3_5Sonnet, "test-key");
 
         council.register_model(CapabilityScore {
             model: ModelId::Gpt4o,
@@ -180,7 +180,7 @@ mod tests {
             cost_per_1k: 0.005,
         }).await;
         council.register_model(CapabilityScore {
-            model: ModelId::Claude3_5Sonnet,
+            model: ModelId::Assistant3_5Sonnet,
             score: 0.93,
             latency_ms: 1200,
             cost_per_1k: 0.003,
